@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ===== App Dynamic Settings (injected from Supabase via layout.tsx) ===== */
+    --app-primary-color:   #d4af37;
+    --app-secondary-color: #1a1a2e;
+    --app-accent-color:    #c9a84c;
+    --app-border-radius:   8px;
+    --app-font-family:     Inter;
+
+    --background: 234 60% 11%;
+    --foreground: 210 40% 98%;
+    --card: 234 55% 13%;
+    --card-foreground: 210 40% 98%;
+    --popover: 234 55% 13%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 35%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 43 96% 56%;
+    --accent-foreground: 234 60% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 43 96% 56%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-luxury-blue-950;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-luxury-gold-500/50 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-luxury-gold-400;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-luxury-gold-500/30 text-luxury-gold-100;
+  }
+}
+
+@layer components {
+  .luxury-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .luxury-card {
+    @apply bg-card/80 backdrop-blur-xl border border-luxury-blue-800/50 
+           rounded-xl shadow-2xl shadow-black/20 
+           hover:border-luxury-gold-500/30 transition-all duration-500;
+  }
+
+  .luxury-gradient-text {
+    @apply bg-gradient-to-r from-luxury-gold-300 via-luxury-gold-400 to-luxury-gold-300 
+           bg-clip-text text-transparent;
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .luxury-button {
+    @apply relative overflow-hidden text-white font-semibold px-8 py-3
+           active:scale-[0.98] transition-all duration-300;
+    background-color: var(--app-primary-color);
+    border-radius: var(--app-border-radius);
+    font-family: var(--app-font-family), var(--font-inter), sans-serif;
+  }
+
+  .luxury-button:hover {
+    filter: brightness(1.1);
+  }
+
+  .luxury-button::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent 
+           -translate-x-full hover:translate-x-full transition-transform duration-700;
+  }
+
+  .luxury-outline-button {
+    @apply relative font-semibold px-8 py-3
+           active:scale-[0.98] transition-all duration-300;
+    border: 2px solid var(--app-accent-color);
+    color: var(--app-accent-color);
+    border-radius: var(--app-border-radius);
+    font-family: var(--app-font-family), var(--font-inter), sans-serif;
+  }
+
+  .luxury-outline-button:hover {
+    background-color: color-mix(in srgb, var(--app-accent-color) 10%, transparent);
+  }
+
+  .luxury-input {
+    @apply bg-luxury-blue-950/50 border border-luxury-blue-800/50
+           text-foreground placeholder:text-muted-foreground
+           px-4 py-3
+           focus:outline-none focus:ring-2
+           transition-all duration-300;
+    border-radius: var(--app-border-radius);
+    font-family: var(--app-font-family), var(--font-inter), sans-serif;
+  }
+
+  .luxury-input:focus {
+    border-color: color-mix(in srgb, var(--app-primary-color) 50%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-primary-color) 20%, transparent);
+  }
+
+  .luxury-section {
+    @apply relative py-20 lg:py-32;
+  }
+
+  .glass-effect {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .gold-border {
+    @apply border border-luxury-gold-500/30;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.3), 0 0 40px rgba(251, 191, 36, 0.1);
+  }
+
+  .animate-on-scroll {
+    @apply opacity-0 translate-y-8;
+  }
+
+  .animate-on-scroll.visible {
+    @apply opacity-100 translate-y-0 transition-all duration-700 ease-out;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  direction: rtl;
+}
+
+[dir="rtl"] .luxury-container {
+  text-align: right;
+}
+
+/* Loading shimmer */
+.shimmer {
+  background: linear-gradient(90deg, 
+    rgba(255,255,255,0) 0%, 
+    rgba(255,255,255,0.05) 50%, 
+    rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Product card hover effect */
+.product-card {
+  @apply relative overflow-hidden rounded-xl;
+}
+
+.product-card::after {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent 
+         opacity-0 group-hover:opacity-100 transition-opacity duration-500;
+}
+
+/* Navigation underline animation */
+.nav-link {
+  @apply relative;
+}
+
+.nav-link::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-0 h-0.5 bg-luxury-gold-400 
+         transition-all duration-300;
+}
+
+.nav-link:hover::after {
+  @apply w-full;
+}
+
+/* Hero parallax */
+.parallax-bg {
+  @apply fixed inset-0 -z-10;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(59, 91, 219, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(59, 91, 219, 0.1) 0%, transparent 50%);
+}
+
+/* Admin sidebar */
+.admin-sidebar {
+  @apply bg-luxury-blue-950 border-r border-luxury-blue-800/30;
+}
+
+/* Toast styling */
+.toast-success {
+  @apply bg-green-500/20 border-green-500/50 text-green-300;
+}
+
+.toast-error {
+  @apply bg-red-500/20 border-red-500/50 text-red-300;
+}
+
+/* Price tag */
+.price-tag {
+  @apply inline-flex items-center gap-1 text-luxury-gold-400 font-bold;
+}
+
+/* Badge */
+.luxury-badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
+         bg-luxury-gold-500/10 text-luxury-gold-300 border border-luxury-gold-500/20;
+}
+
+/* Table styling */
+.luxury-table {
+  @apply w-full border-collapse;
+}
+
+.luxury-table th {
+  @apply text-left text-xs font-semibold text-luxury-gold-300 uppercase tracking-wider
+         px-4 py-3 border-b border-luxury-blue-800/30;
+}
+
+.luxury-table td {
+  @apply px-4 py-4 border-b border-luxury-blue-800/20 text-sm;
+}
+
+.luxury-table tr:hover td {
+  @apply bg-luxury-blue-900/30;
+}
