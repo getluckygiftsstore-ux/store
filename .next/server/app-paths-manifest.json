@@ -1,0 +1,9 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/shop/page": "app/shop/page.js",
+  "/admin/products/page": "app/admin/products/page.js",
+  "/product/[id]/page": "app/product/[id]/page.js",
+  "/admin/about/page": "app/admin/about/page.js",
+  "/login/page": "app/login/page.js",
+  "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js"
+}
